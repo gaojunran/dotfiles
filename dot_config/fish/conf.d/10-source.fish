@@ -54,3 +54,15 @@ if type -q fnox
 end
 
 # 注意：后面与具体项目相关的开发工具优先用 mise 来安装。
+
+# 本地回环不走代理。
+# WSL 会从 Windows 的代理设置自动生成 no_proxy，但里面用的是 `127.*` 这类
+# glob 写法，curl / Node 都不认，于是发往 127.0.0.1 和 0.0.0.0 的请求也会
+# 被塞给代理，本机服务（opencode serve --service、openchamber 等）的健康
+# 探测因此失败。这里补字面条目，不要用通配符。
+set -l _np $NO_PROXY
+if test -z "$_np"
+    set _np $no_proxy
+end
+set -gx NO_PROXY "127.0.0.1,localhost,::1,0.0.0.0,$_np"
+set -gx no_proxy "$NO_PROXY"
