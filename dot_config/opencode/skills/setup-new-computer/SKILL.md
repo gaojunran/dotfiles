@@ -1,6 +1,6 @@
 ---
 name: setup-new-computer
-description: 用户要求配置一个新的主机或云主机环境时使用。
+description: 用户显式要求配置一个新的主机或云主机环境时使用。
 ---
 
 ## 基本原则
