@@ -24,7 +24,7 @@
       "disabled": true
     },
     "build": {
-      "disabled": false  // 特意保留，插件如果挂了作为备用
+      "disabled": true 
     },
     "plan": {
       "disabled": true
