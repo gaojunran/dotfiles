@@ -2,6 +2,10 @@
 node = "22"
 "npm:pnpm" = "8" # 可以指定大版本，而且 aqua 后端装得快
 
+[env]
+# 工作区子模块对齐用的基准分支
+BASE_BRANCH = "v3.18.2"
+
 [tasks.reinstall]
 run = "pnpm run reinstall"
 alias = "rei"
@@ -112,6 +116,27 @@ await Promise.all(Array.from({ length: 8 }, async () => {
 }))
 """
 
+[tasks.worktree]
+description = "为 OpenChamber 创建工作区：wxa 建 worktree 并共享对象挂好子模块，再切到目标分支并对齐到其记录的子模块提交"
+# OpenChamber 以环境变量调用本任务：$WORKTREE_PATH / $WORKTREE_BRANCH
+run = """
+wxa worktree add "$WORKTREE_PATH" --detach
+cd "$WORKTREE_PATH"
+git checkout "$WORKTREE_BRANCH"
+git submodule update --init --recursive --force
+"""
+
+[tasks.align]
+description = "把工作区的子模块切到基准分支，超项目留在自己的分支（供 worktree setup 命令调用）"
+usage = 'arg "[dir]" default="."'
+run = """
+cd "{{ usage.dir }}"
+b=$(git symbolic-ref --short HEAD)
+wxa gco "$BASE_BRANCH" || true
+git checkout "$b"
+test "$(git symbolic-ref --short HEAD)" = "$b"
+"""
+
 [tasks."jj-init"]
 description = "批量对根目录和所有子模块执行 jj git init"
 alias = "ji"
@@ -141,36 +166,6 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     await $`jj git init`.cwd(p).catch(() => {})
   }
 }))
-"""
-
-[tasks."branch-list"]
-description = "批量检查子模块分支状态，使用 jj"
-alias = "bl"
-run = """
-#!/usr/bin/env bun
-import { $ } from 'bun'
-
-const paths = [
-  '.',
-  ...(await $`git submodule foreach --quiet --recursive 'printf "%s\\n" "$displaypath"'`.text())
-    .trim()
-    .split('\\n')
-    .filter(Boolean),
-]
-
-const results = await Promise.all(paths.map(async p => {
-  const out = await $`jj bookmark list --no-pager -r 'heads(::@ & bookmarks(glob:"release*" | glob:"v*"))' -T 'if(name.starts_with("release") || name.starts_with("v"), name ++ " ")'`.cwd(p).text().catch(() => '')
-  return { p, names: new Set(out.trim().split(/\\s+/).filter(Boolean)) }
-}))
-
-for (const { p, names } of results) {
-  console.log(`\\x1b[36m==> ${p}\\x1b[0m`)
-  if (names.size) console.log([...names].join(' '))
-  console.log()
-}
-
-const common = results.map(r => r.names).reduce((a, s) => new Set([...a].filter(x => s.has(x))))
-if (common.size) console.log(`\\x1b[32mcommon:\\x1b[0m ${[...common].join(' ')}`)
 """
 
 [shell_alias]
