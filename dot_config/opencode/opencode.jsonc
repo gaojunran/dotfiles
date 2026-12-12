@@ -50,7 +50,7 @@
       "name": "ntrapi",
       "settings": {
         "baseURL": "https://api.ntrapi.cn/v1",
-        "apiKey": "{env:NTRAPI_API_KEY}"
+        "apiKey": "{file:~/.config/opencode/secrets/ntrapi.key}"
       },
       "models": {
         "claude-opus-5-5": {
