@@ -15,6 +15,13 @@
 - 积极调用 openchamber_render 工具用于展示图文等。
 - 积极调用 openchamber 的相关工具。
 
+## Using Models
+
+积极派发子代理。
+
+- 审查任务、分析任务等困难工作，使用 `ntrapi/claude-opus-5-5`；
+- 探索任务、代码编写任务等简单工作，使用 `venus/deepseek-v4.1-flash-official`。
+
 ## Working in Shell
 
 - 工蜂项目应放到 ~/Work/ 下；GitHub 开源项目应放到 ~/Projects/ 下。不确定应该克隆到哪里的时候，先和用户确认。
