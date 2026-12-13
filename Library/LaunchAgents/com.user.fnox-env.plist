@@ -52,6 +52,10 @@ echo "fnox-env: done $(date)"</string>
     </dict>
     <key>RunAtLoad</key>
     <true/>
+    <key>WatchPaths</key>
+    <array>
+        <string>/Users/nebula/fnox.toml</string>
+    </array>
     <key>LimitLoadToSessionType</key>
     <array><string>Aqua</string></array>
     <key>StandardOutPath</key>
