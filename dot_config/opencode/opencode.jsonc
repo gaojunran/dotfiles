@@ -15,7 +15,6 @@
       }
     }  // https://github.com/gaojunran/opencode-codebuddy-auth
   ],
-  "default_agent": "orchestrator",
   "agents": {
     "plan": {
       "disabled": true
@@ -44,12 +43,8 @@
         "setCacheKey": true
       },
       "models": {
-        "gpt-6.1-sol": {
-          "name": "gpt-6.1-sol",
-          "limit": { "context": 200000, "output": 96000 }
-        },
-        "gpt-6-luna": {
-          "name": "gpt-6-luna",
+        "gpt-6.2-sol": {
+          "name": "gpt-6.2-sol",
           "limit": { "context": 200000, "output": 96000 }
         },
       }
