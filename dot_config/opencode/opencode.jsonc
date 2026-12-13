@@ -36,28 +36,6 @@
     "ntrapi"
   ],
   "providers": {
-    "ntrapi": {
-      "package": "aisdk:@ai-sdk/anthropic",
-      "name": "ntrapi",
-      "settings": {
-        "baseURL": "https://api.ntrapi.cn/v1",
-        "apiKey": "{env:NTRAPI_API_KEY}"
-      },
-      "models": {
-        "claude-opus-5-5": {
-          "name": "Claude-Opus-5.5",
-          "limit": { "context": 200000, "output": 64000 }
-        },
-        "claude-sonnet-5-5": {
-          "name": "Claude-Sonnet-5.5",
-          "limit": { "context": 200000, "output": 64000 }
-        },
-        "claude-haiku-4-5": {
-          "name": "Claude-Haiku-4.5",
-          "limit": { "context": 200000, "output": 64000 }
-        }
-      }
-    },
     "cctq": {
       "package": "aisdk:@ai-sdk/openai",
       "settings": {
