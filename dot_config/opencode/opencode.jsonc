@@ -17,18 +17,9 @@
   ],
   "default_agent": "orchestrator",
   "agents": {
-    // "explore": {
-    //   "disabled": true
-    // },
-    // "general": {
-    //   "disabled": true
-    // },
-    // "build": {
-    //   "disabled": true 
-    // },
-    // "plan": {
-    //   "disabled": true
-    // }
+    "plan": {
+      "disabled": true
+    }
   },
   "compaction": {
     "auto": false  // v1 的 prune 在 v2 无等价物，已移除
