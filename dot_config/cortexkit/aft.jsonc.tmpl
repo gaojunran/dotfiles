@@ -1,0 +1,15 @@
+{
+  "bash": {
+    "foreground_wait_window_ms": 90000
+  },
+  // AFT has no {env:...} substitution for base_url; bake the active profile's ASTRA_BASE_URL at apply time.
+  // Re-run `chezmoi apply` in a fnox-activated shell after switching FNOX_PROFILE.
+  "semantic": {
+    "backend": "openai_compatible",
+    "model": "qwen3_embedding_8b",
+    "base_url": {{ env "ASTRA_BASE_URL" | default "https://astra.woa.com/ai-coding/v1" | quote }},
+    "api_key_env": "ASTRA_TOKEN",
+    // astra's model id uses underscores, which AFT's "auto" qwen3-embedding match misses; set the instruction explicitly.
+    "query_instruction": "Given a code search query, retrieve relevant source code, symbols, and documentation"
+  }
+}

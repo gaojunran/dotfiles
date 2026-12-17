@@ -7,5 +7,13 @@
     "opencode": {"model":"venus/deepseek-v4-flash-official","fallback_models": ["venus/deepseek-v4-flash-official"]}
   },
   // 给一些 1M 模型一个强制的 compact 上界
-  "execute_threshold_tokens": { "default": 300000 }
+  "execute_threshold_tokens": { "default": 300000 },
+  "embedding": {
+    "provider": "openai-compatible",
+    "model": "qwen3_embedding_8b",
+    "endpoint": "{env:ASTRA_BASE_URL}",
+    "api_key": "{env:ASTRA_TOKEN}",
+    // astra 的 model id 是下划线，匹配不到内置的 qwen3-embedding 配方，这里显式给出 Qwen3 的 query 前缀
+    "query_instruction": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+  }
 }
