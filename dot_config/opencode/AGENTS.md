@@ -20,7 +20,7 @@
 积极派发子代理。
 
 - 审查任务、分析任务等困难工作，使用 `codebuddy/claude-opus-5-5`；
-- 探索任务、代码编写任务等简单工作，使用 `venus/deepseek-v4.1-flash-official`。
+- 探索任务、代码编写任务等简单工作，使用 `astra/DeepSeek-V4.1-Flash-astra`。
 
 ## Working in Shell
 

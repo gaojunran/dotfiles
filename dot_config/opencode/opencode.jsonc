@@ -29,7 +29,7 @@
   ],
   "enabled_providers": [
     "cctq",
-    "venus",
+    // "venus",
     "astra",
     "codebuddy",
     "ntrapi"
@@ -72,53 +72,53 @@
           "limit": { "context": 800000, "output": 96000 }
         }
       }
-    },
-    "venus": {
-      "package": "aisdk:@ai-sdk/openai-compatible",
-      "name": "venus",
-      "settings": {
-        "baseURL": "http://v2.open.venus.oa.com/llmproxy",
-        "apiKey": "{env:VENUS_TOKEN}",
-        "headerTimeout": 30000,
-        "chunkTimeout": 30000
-      },
-      "headers": {
-        "Venus-Sticky-Routing": "token"
-      },
-      "models": {
-        "deepseek-v4-flash-official": {
-          "name": "deepseek-v4-flash-official",
-          "limit": { "context": 800000, "output": 96000 }
-        },
-        "deepseek-v4.1-flash-official": {
-          "name": "deepseek-v4.1-flash-official",
-          "disabled": false,
-          "limit": { "context": 800000, "output": 96000 }
-        },
-        "glm-5.4-external": {
-          "name": "glm-5.4-external",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image", "video"],
-            "output": ["text"]
-          },
-          "limit": { "context": 1048576, "output": 128000 }
-        },
-        "kimi-k3.1-pro-external": {
-          "name": "kimi-k3.1-pro-external",
-          "limit": { "context": 1048576, "output": 96000 }
-        },
-        "minimax-m4-external": {
-          "name": "minimax-m4-external",
-          "capabilities": {
-            "tools": true,
-            "input": ["text", "image", "video"],
-            "output": ["text"]
-          },
-          "limit": { "context": 1048576, "output": 512000 }
-        }
-      }
     }
+    // "venus": {
+    //   "package": "aisdk:@ai-sdk/openai-compatible",
+    //   "name": "venus",
+    //   "settings": {
+    //     "baseURL": "http://v2.open.venus.oa.com/llmproxy",
+    //     "apiKey": "{env:VENUS_TOKEN}",
+    //     "headerTimeout": 30000,
+    //     "chunkTimeout": 30000
+    //   },
+    //   "headers": {
+    //     "Venus-Sticky-Routing": "token"
+    //   },
+    //   "models": {
+    //     "deepseek-v4-flash-official": {
+    //       "name": "deepseek-v4-flash-official",
+    //       "limit": { "context": 800000, "output": 96000 }
+    //     },
+    //     "deepseek-v4.1-flash-official": {
+    //       "name": "deepseek-v4.1-flash-official",
+    //       "disabled": false,
+    //       "limit": { "context": 800000, "output": 96000 }
+    //     },
+    //     "glm-5.4-external": {
+    //       "name": "glm-5.4-external",
+    //       "capabilities": {
+    //         "tools": true,
+    //         "input": ["text", "image", "video"],
+    //         "output": ["text"]
+    //       },
+    //       "limit": { "context": 1048576, "output": 128000 }
+    //     },
+    //     "kimi-k3.1-pro-external": {
+    //       "name": "kimi-k3.1-pro-external",
+    //       "limit": { "context": 1048576, "output": 96000 }
+    //     },
+    //     "minimax-m4-external": {
+    //       "name": "minimax-m4-external",
+    //       "capabilities": {
+    //         "tools": true,
+    //         "input": ["text", "image", "video"],
+    //         "output": ["text"]
+    //       },
+    //       "limit": { "context": 1048576, "output": 512000 }
+    //     }
+    //   }
+    // }
   },
   "mcp": {
     "servers": {
