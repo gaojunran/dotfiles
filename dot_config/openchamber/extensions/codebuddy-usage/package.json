@@ -1,0 +1,37 @@
+{
+  "name": "openchamber-codebuddy-usage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CodeBuddy (token.woa.com) quota provider for OpenChamber",
+  "license": "MIT",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.6.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "codebuddy-usage",
+        "name": "CodeBuddy Usage",
+        "icon": "bank-card",
+        "entry": "panel/index.html"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": []
+      }
+    }
+  },
+  "scripts": {
+    "build:service": "bun build service/main.ts --target=node --format=esm --outfile=service/main.js",
+    "build:panel": "bunx openchamber-guest-bundle panel/main.ts panel/main.js",
+    "test": "bun test tests"
+  }
+}
