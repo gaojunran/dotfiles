@@ -328,9 +328,20 @@ var fetchAccessTokenUsage = async (baseUrl, accessToken, userId) => {
   const used = numberValue(parsed.data.used_quota);
   return { ok: true, balance: { available, used } };
 };
+var formatDailyPercent = (percent) => {
+  if (percent === null)
+    return "";
+  if (percent <= 0)
+    return " · 0%";
+  if (percent < 0.01)
+    return " · <0.01%";
+  const value = percent >= 10 ? Math.round(percent) : Number(percent.toFixed(2));
+  return ` · ${value}%`;
+};
 var buildResult = (balance, status, dailyUsed) => {
   const total = balance.used === null ? null : balance.available + balance.used;
   const usedPercent = balance.used !== null && total !== null && total > 0 ? clampPercent(balance.used / total * 100) : null;
+  const dailyPercent = dailyUsed !== null && total !== null && total > 0 ? clampPercent(dailyUsed / total * 100) : null;
   const valueLabel = formatQuota(balance.available, status);
   return {
     ok: true,
@@ -339,10 +350,10 @@ var buildResult = (balance, status, dailyUsed) => {
       windows: {
         ...dailyUsed !== null ? {
           daily: {
-            usedPercent: null,
+            usedPercent: dailyPercent,
             windowSeconds: 86400,
             resetAt: null,
-            valueLabel: `今日已用 ${formatQuota(dailyUsed, status)}`
+            valueLabel: `今日已用 ${formatQuota(dailyUsed, status)}${formatDailyPercent(dailyPercent)}`
           }
         } : {},
         credits_balance: {

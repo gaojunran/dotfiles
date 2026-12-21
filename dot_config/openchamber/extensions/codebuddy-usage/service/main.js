@@ -183,13 +183,28 @@ var cache = null;
 var clearCodebuddyCache = () => {
   cache = null;
 };
-var dailyWindow = (dailyUsed) => dailyUsed === null ? {} : {
-  daily: {
-    usedPercent: null,
-    windowSeconds: 86400,
-    resetAt: null,
-    valueLabel: `今日已用 ${formatCurrency(dailyUsed)}`
-  }
+var formatDailyPercent = (percent) => {
+  if (percent === null)
+    return "";
+  if (percent <= 0)
+    return " · 0%";
+  if (percent < 0.01)
+    return " · <0.01%";
+  const value = percent >= 10 ? Math.round(percent) : Number(percent.toFixed(2));
+  return ` · ${value}%`;
+};
+var dailyWindow = (dailyUsed, totalQuota) => {
+  if (dailyUsed === null)
+    return {};
+  const usedPercent = totalQuota !== null && totalQuota > 0 ? clampPercent(dailyUsed / totalQuota * 100) : null;
+  return {
+    daily: {
+      usedPercent,
+      windowSeconds: 86400,
+      resetAt: null,
+      valueLabel: `今日已用 ${formatCurrency(dailyUsed)}${formatDailyPercent(usedPercent)}`
+    }
+  };
 };
 var resultFromData = (quotaData, usageData, dataDir, now) => {
   const rawQuota = quotaData.quota;
@@ -204,7 +219,7 @@ var resultFromData = (quotaData, usageData, dataDir, now) => {
       configured: true,
       usage: {
         windows: {
-          ...dailyWindow(dailyUsed),
+          ...dailyWindow(dailyUsed, null),
           monthly: {
             usedPercent: null,
             windowSeconds: null,
@@ -226,7 +241,7 @@ var resultFromData = (quotaData, usageData, dataDir, now) => {
     configured: true,
     usage: {
       windows: {
-        ...dailyWindow(dailyUsed),
+        ...dailyWindow(dailyUsed, quota),
         monthly: {
           usedPercent,
           windowSeconds: null,

@@ -116,17 +116,19 @@ describe('CodeBuddy usage', () => {
     const dir = mkdtempSync(join(tmpdir(), 'codebuddy-daily-'));
     try {
       const first = await fetchCodebuddyUsage({ taiToken: 'tai-test' }, { dataDir: dir, now: new Date(2026, 11, 20, 10, 0) });
-      expect(first.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00');
+      expect(first.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00 · 0%');
+      expect(first.usage?.windows.daily.usedPercent).toBe(0);
       expect(first.usage?.windows.daily.resetAt).toBeNull();
 
       clearCodebuddyCache();
       cost = 2550;
       const second = await fetchCodebuddyUsage({ taiToken: 'tai-test' }, { dataDir: dir, now: new Date(2026, 11, 20, 11, 0) });
-      expect(second.usage?.windows.daily.valueLabel).toBe('今日已用 ¥1.46');
+      expect(second.usage?.windows.daily.valueLabel).toBe('今日已用 ¥1.46 · 0.03%');
+      expect(second.usage?.windows.daily.usedPercent).toBeCloseTo(0.0292, 3);
 
       clearCodebuddyCache();
       const nextDay = await fetchCodebuddyUsage({ taiToken: 'tai-test' }, { dataDir: dir, now: new Date(2026, 11, 21, 9, 0) });
-      expect(nextDay.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00');
+      expect(nextDay.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00 · 0%');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

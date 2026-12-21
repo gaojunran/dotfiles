@@ -171,16 +171,28 @@ export const clearCodebuddyCache = (): void => {
   cache = null;
 };
 
-const dailyWindow = (dailyUsed: number | null): Record<string, QuotaWindow> => (
-  dailyUsed === null ? {} : {
+const formatDailyPercent = (percent: number | null): string => {
+  if (percent === null) return '';
+  if (percent <= 0) return ' · 0%';
+  if (percent < 0.01) return ' · <0.01%';
+  const value = percent >= 10 ? Math.round(percent) : Number(percent.toFixed(2));
+  return ` · ${value}%`;
+};
+
+const dailyWindow = (dailyUsed: number | null, totalQuota: number | null): Record<string, QuotaWindow> => {
+  if (dailyUsed === null) return {};
+  const usedPercent = totalQuota !== null && totalQuota > 0
+    ? clampPercent((dailyUsed / totalQuota) * 100)
+    : null;
+  return {
     daily: {
-      usedPercent: null,
+      usedPercent,
       windowSeconds: 86_400,
       resetAt: null,
-      valueLabel: `今日已用 ${formatCurrency(dailyUsed)}`,
+      valueLabel: `今日已用 ${formatCurrency(dailyUsed)}${formatDailyPercent(usedPercent)}`,
     },
-  }
-);
+  };
+};
 
 const resultFromData = (
   quotaData: JsonRecord,
@@ -200,7 +212,7 @@ const resultFromData = (
       configured: true,
       usage: {
         windows: {
-          ...dailyWindow(dailyUsed),
+          ...dailyWindow(dailyUsed, null),
           monthly: {
             usedPercent: null,
             windowSeconds: null,
@@ -223,7 +235,7 @@ const resultFromData = (
     configured: true,
     usage: {
       windows: {
-        ...dailyWindow(dailyUsed),
+        ...dailyWindow(dailyUsed, quota),
         monthly: {
           usedPercent,
           windowSeconds: null,

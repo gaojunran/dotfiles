@@ -126,15 +126,17 @@ describe('CCTQ usage', () => {
     const dir = mkdtempSync(join(tmpdir(), 'cctq-daily-'));
     try {
       const first = await fetchCctqUsage({ baseUrl: origin, apiKey: 'sk-test' }, { dataDir: dir, now: new Date(2026, 11, 20, 10, 0) });
-      expect(first.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00');
+      expect(first.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00 · 0%');
+      expect(first.usage?.windows.daily.usedPercent).toBe(0);
       expect(first.usage?.windows.daily.resetAt).toBeNull();
 
       used += 5_000_000;
       const second = await fetchCctqUsage({ baseUrl: origin, apiKey: 'sk-test' }, { dataDir: dir, now: new Date(2026, 11, 20, 11, 0) });
-      expect(second.usage?.windows.daily.valueLabel).toBe('今日已用 ¥10.00');
+      expect(second.usage?.windows.daily.valueLabel).toBe('今日已用 ¥10.00 · 6.02%');
+      expect(second.usage?.windows.daily.usedPercent).toBeCloseTo(6.024, 2);
 
       const nextDay = await fetchCctqUsage({ baseUrl: origin, apiKey: 'sk-test' }, { dataDir: dir, now: new Date(2026, 11, 21, 9, 0) });
-      expect(nextDay.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00');
+      expect(nextDay.usage?.windows.daily.valueLabel).toBe('今日已用 ¥0.00 · 0%');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
