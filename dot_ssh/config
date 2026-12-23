@@ -1,0 +1,22 @@
+Host *.devcloud.woa.com
+Include  ~/.ssh/devcloud_config
+
+# Added by OrbStack: 'orb' SSH host for Linux machines
+# This only works if it's at the top of ssh_config (before any Host blocks).
+# This won't be added again if you remove it.
+Include ~/.orbstack/ssh/config
+
+Host 10.16.75.160
+  HostName 10.16.75.160
+  User D_hz
+
+Host jr-tunnel
+  HostName jr.devcloud.woa.com
+  Port 36000
+  User nebula
+  IdentityFile ~/.ssh/id_devcloud
+  IdentitiesOnly yes
+  ServerAliveInterval 20
+  ServerAliveCountMax 3
+  TCPKeepAlive yes
+  ExitOnForwardFailure yes

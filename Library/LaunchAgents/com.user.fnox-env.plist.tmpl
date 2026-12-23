@@ -42,19 +42,19 @@ fi
 echo "fnox-env: done $(date)"</string>
     </array>
     <key>WorkingDirectory</key>
-    <string>/Users/nebula</string>
+    <string>{{ .chezmoi.homeDir }}</string>
     <key>EnvironmentVariables</key>
     <dict>
         <key>HOME</key>
-        <string>/Users/nebula</string>
+        <string>{{ .chezmoi.homeDir }}</string>
         <key>PATH</key>
-        <string>/Users/nebula/.local/share/mise/shims:/Users/nebula/.local/bin:/Users/nebula/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <string>{{ .chezmoi.homeDir }}/.local/share/mise/shims:{{ .chezmoi.homeDir }}/.local/bin:{{ .chezmoi.homeDir }}/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     </dict>
     <key>RunAtLoad</key>
     <true/>
     <key>WatchPaths</key>
     <array>
-        <string>/Users/nebula/fnox.toml</string>
+        <string>{{ .chezmoi.homeDir }}/fnox.toml</string>
     </array>
     <key>LimitLoadToSessionType</key>
     <array><string>Aqua</string></array>
